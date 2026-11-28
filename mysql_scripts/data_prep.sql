@@ -21,7 +21,7 @@ create view total_assets as(
     select
         `state`,
         str_to_date(concat_ws('-', `year`, `month`, 1), '%Y-%m-%d') as `date`,
-        round((`intra_asset(c)` + `out_asset(c)` + `in_asset(c)`),2) as `total_asset`
+        round((`intra_asset(c)` + `out_asset(c)` + `in_asset(c)`),2) as `total_asset(c)`
     from bill_clean
 );
 
