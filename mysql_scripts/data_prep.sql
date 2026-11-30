@@ -39,3 +39,38 @@ create view last_gsdp as(
 
 
 
+-- =========================================================================================================
+-- Q2. Which states receive more goods than they send out, making them strong demand points for distribution?
+-- =========================================================================================================
+
+-- Need:
+-- 1. Inwards and outwards supply amount difference 
+-- 2. gsdp and population of the same timeframe
+
+-- --------------------------------------------
+-- Q2 - Data Creation
+-- --------------------------------------------
+
+select * from bill_clean limit 5;
+
+create view differences as(
+    with agg as(
+    select 
+        state,
+        fy_start,
+        sum(`out_asset(c)`) as `export`,
+        sum(`in_asset(c)`) as `import`
+    from bill_clean
+    group by state, fy_start
+)
+    select 
+        state, 
+        fy_start, 
+        round(`export` - `import`,2) as `difference` 
+    from agg
+);
+
+
+select * from gsdp_clean order by state asc limit 5;
+
+select * from population_clean order by state asc limit 5;
