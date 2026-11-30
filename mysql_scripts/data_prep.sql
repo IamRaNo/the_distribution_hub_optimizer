@@ -66,7 +66,7 @@ create view differences as(
     select 
         state, 
         fy_start, 
-        round(`export` - `import`,2) as `difference` 
+        round(`export` - `import`,2) as `difference(c)` 
     from agg
 );
 
